@@ -49,4 +49,4 @@ sudo apt install regolith-session-sway
 
 ### Reboot
 
-Once the system boots back up, the `lightdm` login manager will allow you to log into your new Regolith environment.
+Once the system boots back up, the `systemctl restart lightdm` login manager will allow you to log into your new Regolith environment.
