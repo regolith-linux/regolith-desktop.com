@@ -10,7 +10,8 @@ next: /docs/using-regolith
 
 Regolith supports and can be installed in various Debian and Ubuntu distros.
 Check the compatibility matrix below to find out which Regolith version is
-supported on which OS distributions.
+supported on which OS distributions. Fedora support is
+[experimental](#fedora-experimental).
 
 ## Ubuntu
 
@@ -36,3 +37,19 @@ supported on which OS distributions.
 | Trixie (13) | - | - | - | - | - | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
 
 ¹ Debian 12 (Bookworm) hat nur die X11-Sitzung (`regolith-session-flashback`). Die Wayland-Sitzung (`regolith-session-sway`) ist dort nicht verfügbar.
+
+## Fedora (experimentell) {#fedora-experimental}
+
+{{< callout type="warning" >}}
+Die Fedora-Unterstützung ist **experimentell**. Die Pakete stammen aus dem instabilen COPR-Repository [`@regolith/regolith-unstable`](https://copr.fedorainfracloud.org/coprs/g/regolith/regolith-unstable/) und sind native RPM-Builds aus dem Quellcode. Für Fedora gibt es noch keinen stabilen Release-Kanal und kein mit dem Regolith-Archivschlüssel signiertes Repository.
+{{< /callout >}}
+
+| Distro Name / Architecture  |  x86_64  |  aarch64  |
+|:----------------------------|:--------:|:---------:|
+| Fedora 44 | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+| Fedora 45 | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+| Fedora Rawhide | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+
+Unter Fedora sind beide Sitzungen verfügbar: Regolith / X11 (i3 mit GNOME Flashback, `regolith-session-flashback`) und Regolith / Wayland (sway, `regolith-session-sway`). Die Schritte stehen unter [Install](/docs/using-regolith/install/#fedora-experimental).
+
+Melde Fehler unter Fedora im [GitHub-Repository](https://github.com/regolith-linux) der betroffenen Komponente und füge die Ausgabe von `regolith-doctor report` (aus dem Paket `regolith-doctor`) bei.

@@ -326,6 +326,67 @@ The `regolith-compositor-picom-glx` compositor should work on most computers. If
 {{< /tab >}}
 {{< /tabs >}}
 
+## Fedora (experimental)
+
+{{< callout type="warning" >}}
+Fedora support is experimental. The packages come from the unstable COPR repository [`@regolith/regolith-unstable`](https://copr.fedorainfracloud.org/coprs/g/regolith/regolith-unstable/) and can break. There is no stable release channel for Fedora yet. See the [compatibility matrix](/docs/getting-started/compatibility/#fedora-experimental).
+{{< /callout >}}
+
+These steps work on Fedora 44, 45 and Rawhide, on `x86_64` and `aarch64`.
+
+1. Enable the Regolith COPR repository:
+
+   ```bash
+   sudo dnf copr enable @regolith/regolith-unstable
+   ```
+
+1. Install Regolith
+
+   **Wayland session (sway):**
+
+   ```bash
+   sudo dnf install regolith-desktop regolith-session-sway regolith-look-lascaille
+   ```
+
+   If Fedora's `sway` package is installed, add `--allowerasing`: Regolith's `sway-regolith` package replaces it.
+
+   **X11 session (i3):**
+
+   ```bash
+   sudo dnf install regolith-desktop regolith-session-flashback regolith-look-lascaille
+   ```
+
+   To choose either session at login, install both session packages.
+
+1. Log out, and choose **Regolith / Wayland** or **Regolith / X11** at the login screen. In GDM, click your name, then the gear icon. In SDDM, use the Session menu.
+
+1. Optionally, install `regolith-doctor` and check the installation:
+
+   ```bash
+   sudo dnf install regolith-doctor
+   regolith-doctor check
+   ```
+
+If `dnf copr enable` can't reach the COPR API, for example behind a corporate proxy, add the repository by hand instead of the first step. The file works on Fedora 44, 45 and Rawhide:
+
+```bash
+sudo tee /etc/yum.repos.d/_copr_regolith-unstable.repo > /dev/null << 'EOF'
+[copr:copr.fedorainfracloud.org:group_regolith:regolith-unstable]
+name=Copr repo for regolith-unstable owned by @regolith
+baseurl=https://download.copr.fedorainfracloud.org/results/@regolith/regolith-unstable/fedora-$releasever-$basearch/
+type=rpm-md
+skip_if_unavailable=True
+gpgcheck=1
+gpgkey=https://download.copr.fedorainfracloud.org/results/@regolith/regolith-unstable/pubkey.gpg
+repo_gpgcheck=0
+enabled=1
+enabled_metadata=1
+EOF
+sudo dnf makecache
+```
+
+To report a bug on Fedora, open an issue in the [GitHub repository](https://github.com/regolith-linux) of the affected component, and include the output of `regolith-doctor report` (from the `regolith-doctor` package).
+
 ## Packages Specified at Install Time
 
 Starting with Regolith 3.0 it is now possible to select from multiple sessions (X11: `regolith-session-flashback`, Wayland: `regolith-session-sway`). Due to this, when installing Regolith 3.2 also specify one or both sessions that you wish to use. Additionally, it's now possible to specify the Regolith Look at install time, which saves a setup of having to configure it later.  Here is the recommended base install for X11 on Debian-based systems:

@@ -10,7 +10,8 @@ next: /docs/using-regolith
 
 Regolith supports and can be installed in various Debian and Ubuntu distros.
 Check the compatibility matrix below to find out which Regolith version is
-supported on which OS distributions.
+supported on which OS distributions. Fedora support is
+[experimental](#fedora-experimental).
 
 ## Ubuntu
 
@@ -36,3 +37,19 @@ supported on which OS distributions.
 | Trixie (13) | - | - | - | - | - | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
 
 ¹ Debian 12 (Bookworm) has the X11 session (`regolith-session-flashback`) only. The Wayland session (`regolith-session-sway`) is not available there.
+
+## Fedora (experimental)
+
+{{< callout type="warning" >}}
+Fedora support is **experimental**. The packages come from the unstable COPR repository [`@regolith/regolith-unstable`](https://copr.fedorainfracloud.org/coprs/g/regolith/regolith-unstable/), and are native RPM builds from source. There is no stable release channel for Fedora yet, and no repository signed with the Regolith archive key.
+{{< /callout >}}
+
+| Distro Name / Architecture  |  x86_64  |  aarch64  |
+|:----------------------------|:--------:|:---------:|
+| Fedora 44 | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+| Fedora 45 | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+| Fedora Rawhide | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+
+Both sessions are available on Fedora: Regolith / X11 (i3 with GNOME Flashback, `regolith-session-flashback`) and Regolith / Wayland (sway, `regolith-session-sway`). See [Install](/docs/using-regolith/install/#fedora-experimental) for the steps.
+
+Report Fedora bugs in the [GitHub repository](https://github.com/regolith-linux) of the affected component, and include the output of `regolith-doctor report` (from the `regolith-doctor` package).
