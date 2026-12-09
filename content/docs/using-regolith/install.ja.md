@@ -322,6 +322,67 @@ ARMベースのシステムにインストールするときは、上記の内�
 {{< /tab >}}
 {{< /tabs >}}
 
+## Fedora (実験的) {#fedora-experimental}
+
+{{< callout type="warning" >}}
+Fedoraのサポートは実験的です。パッケージは不安定版のCOPRリポジトリ[`@regolith/regolith-unstable`](https://copr.fedorainfracloud.org/coprs/g/regolith/regolith-unstable/)から提供され、動作しなくなることがあります。Fedora向けの安定版のリリースチャンネルはまだありません。[互換性マトリックス](/docs/getting-started/compatibility/#fedora-experimental)も参照してください。
+{{< /callout >}}
+
+以下の手順は、`x86_64`と`aarch64`のFedora 44、45、Rawhideで使用できます。
+
+1. RegolithのCOPRリポジトリを有効にする。
+
+   ```bash
+   sudo dnf copr enable @regolith/regolith-unstable
+   ```
+
+1. Regolithをインストールする。
+
+   **Waylandセッション(sway):**
+
+   ```bash
+   sudo dnf install regolith-desktop regolith-session-sway regolith-look-lascaille
+   ```
+
+   Fedoraの`sway`パッケージがインストールされている場合は、`--allowerasing`を追加してください。Regolithの`sway-regolith`パッケージがそれを置き換えます。
+
+   **X11セッション(i3):**
+
+   ```bash
+   sudo dnf install regolith-desktop regolith-session-flashback regolith-look-lascaille
+   ```
+
+   ログイン時にどちらのセッションも選べるようにするには、両方のセッションパッケージをインストールしてください。
+
+1. ログアウトし、ログイン画面で**Regolith / Wayland**または**Regolith / X11**を選択する。GDMでは、ユーザー名をクリックしてから歯車アイコンをクリックします。SDDMでは、セッションメニューを使用します。
+
+1. 必要に応じて、`regolith-doctor`をインストールしてインストール状態を確認する。
+
+   ```bash
+   sudo dnf install regolith-doctor
+   regolith-doctor check
+   ```
+
+企業のプロキシ環境などで`dnf copr enable`がCOPRのAPIに接続できない場合は、最初の手順の代わりにリポジトリを手動で追加してください。このファイルはFedora 44、45、Rawhideで使用できます。
+
+```bash
+sudo tee /etc/yum.repos.d/_copr_regolith-unstable.repo > /dev/null << 'EOF'
+[copr:copr.fedorainfracloud.org:group_regolith:regolith-unstable]
+name=Copr repo for regolith-unstable owned by @regolith
+baseurl=https://download.copr.fedorainfracloud.org/results/@regolith/regolith-unstable/fedora-$releasever-$basearch/
+type=rpm-md
+skip_if_unavailable=True
+gpgcheck=1
+gpgkey=https://download.copr.fedorainfracloud.org/results/@regolith/regolith-unstable/pubkey.gpg
+repo_gpgcheck=0
+enabled=1
+enabled_metadata=1
+EOF
+sudo dnf makecache
+```
+
+Fedoraでバグを報告するときは、該当するコンポーネントの[GitHubリポジトリ](https://github.com/regolith-linux)でissueを作成し、`regolith-doctor report`(`regolith-doctor`パッケージに含まれます)の出力を添付してください。
+
 ## インストール時に選択するパッケージ
 
 Regolith 3.0では、複数のセッション(X11: `regolith-session-flashback`, Wayland: `regolith-session-sway`)から選択することができるようになりました。このため、Regolith 3.0をインストールするときは、使用するセッションを一方か両方を指定します。さらに、Regolith 3.0からはインストール時にRegolithの外観を指定できるようになったことで、後で設定する必要があるセットアップが節約されます。DebianベースのシステムのX11で推奨される基本的なインストールは以下の通りです。

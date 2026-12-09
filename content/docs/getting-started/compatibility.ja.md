@@ -10,7 +10,8 @@ next: /docs/using-regolith
 
 Regolith supports and can be installed in various Debian and Ubuntu distros.
 Check the compatibility matrix below to find out which Regolith version is
-supported on which OS distributions.
+supported on which OS distributions. Fedora support is
+[experimental](#fedora-experimental).
 
 ## Ubuntu
 
@@ -36,3 +37,19 @@ supported on which OS distributions.
 | Trixie (13) | - | - | - | - | - | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
 
 ¹ Debian 12 (Bookworm) では X11 セッション (`regolith-session-flashback`) のみが利用できます。Wayland セッション (`regolith-session-sway`) は利用できません。
+
+## Fedora (実験的) {#fedora-experimental}
+
+{{< callout type="warning" >}}
+Fedoraのサポートは**実験的**です。パッケージは不安定版のCOPRリポジトリ[`@regolith/regolith-unstable`](https://copr.fedorainfracloud.org/coprs/g/regolith/regolith-unstable/)から提供され、ソースからビルドされたネイティブのRPMパッケージです。Fedora向けの安定版のリリースチャンネルや、Regolithのアーカイブ鍵で署名されたリポジトリはまだありません。
+{{< /callout >}}
+
+| Distro Name / Architecture  |  x86_64  |  aarch64  |
+|:----------------------------|:--------:|:---------:|
+| Fedora 44 | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+| Fedora 45 | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+| Fedora Rawhide | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+
+Fedoraでは両方のセッションが利用できます: Regolith / X11 (i3とGNOME Flashback、`regolith-session-flashback`) と Regolith / Wayland (sway、`regolith-session-sway`)。手順は[インストール](/docs/using-regolith/install/#fedora-experimental)を参照してください。
+
+Fedoraでのバグは、該当するコンポーネントの[GitHubリポジトリ](https://github.com/regolith-linux)に報告し、`regolith-doctor report`(`regolith-doctor`パッケージに含まれます)の出力を添付してください。

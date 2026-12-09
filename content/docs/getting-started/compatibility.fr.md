@@ -10,7 +10,8 @@ next: /docs/using-regolith
 
 Regolith supports and can be installed in various Debian and Ubuntu distros.
 Check the compatibility matrix below to find out which Regolith version is
-supported on which OS distributions.
+supported on which OS distributions. Fedora support is
+[experimental](#fedora-experimental).
 
 ## Ubuntu
 
@@ -36,3 +37,19 @@ supported on which OS distributions.
 | Trixie (13) | - | - | - | - | - | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
 
 ¹ Debian 12 (Bookworm) ne propose que la session X11 (`regolith-session-flashback`). La session Wayland (`regolith-session-sway`) n'y est pas disponible.
+
+## Fedora (expérimental) {#fedora-experimental}
+
+{{< callout type="warning" >}}
+La prise en charge de Fedora est **expérimentale**. Les paquets proviennent du dépôt COPR instable [`@regolith/regolith-unstable`](https://copr.fedorainfracloud.org/coprs/g/regolith/regolith-unstable/) et sont des paquets RPM natifs compilés depuis les sources. Il n'existe pas encore de canal de publication stable pour Fedora, ni de dépôt signé avec la clé de l'archive Regolith.
+{{< /callout >}}
+
+| Distro Name / Architecture  |  x86_64  |  aarch64  |
+|:----------------------------|:--------:|:---------:|
+| Fedora 44 | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+| Fedora 45 | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+| Fedora Rawhide | {{< icon name="check" attributes="height=21" >}} | {{< icon name="check" attributes="height=21" >}} |
+
+Les deux sessions sont disponibles sur Fedora : Regolith / X11 (i3 avec GNOME Flashback, `regolith-session-flashback`) et Regolith / Wayland (sway, `regolith-session-sway`). Les étapes se trouvent dans [Install](/docs/using-regolith/install/#fedora-experimental).
+
+Signalez les bogues sous Fedora dans le [dépôt GitHub](https://github.com/regolith-linux) du composant concerné, en joignant la sortie de `regolith-doctor report` (paquet `regolith-doctor`).
