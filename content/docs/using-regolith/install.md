@@ -7,6 +7,19 @@ description: >
 prev: /docs/using-regolith
 ---
 
+## Install Script
+
+[`install.sh`](/install.sh) detects your Ubuntu or Debian release and architecture, adds the Regolith key and package repository, and installs Regolith. Download it, read it, then run it:
+
+```bash
+wget https://regolith-desktop.com/install.sh
+less install.sh
+sh install.sh --dry-run   # print the commands without changing anything
+sh install.sh             # asks before installing; --help lists the options
+```
+
+The steps below do the same by hand.
+
 ## Ubuntu
 
 {{< tabs items="26.04 / Resolute,25.10 / Questing,24.04 / Noble,22.04 / Jammy" >}}
