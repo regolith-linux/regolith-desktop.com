@@ -322,6 +322,46 @@ The `regolith-compositor-picom-glx` compositor should work on most computers. If
 {{< /tab >}}
 {{< /tabs >}}
 
+## Raspberry Pi OS
+
+Raspberry Pi OS (64-bit, based on Debian 13 "trixie"), Lite or with desktop, uses Regolith's Debian trixie `arm64` packages. The following steps (also available as a [downloadable script](/install-release-raspios-13-arm64.txt)) were tested on a Raspberry Pi 5 with both images.
+
+1. Register the Regolith public key to your local `apt`:
+
+   ```bash
+   wget -qO - https://archive.regolith-desktop.com/regolith.key | \
+   gpg --dearmor | sudo tee /usr/share/keyrings/regolith-archive-keyring.gpg > /dev/null
+   ```
+
+1. Add the repository URL to your local `apt`:
+
+   ```bash
+   echo deb "[arch=arm64 signed-by=/usr/share/keyrings/regolith-archive-keyring.gpg] \
+   https://archive.regolith-desktop.com/debian/stable trixie v3.5" | \
+   sudo tee /etc/apt/sources.list.d/regolith.list
+   ```
+
+1. Update `apt` and install Regolith with the X11 session (i3):
+
+   ```bash
+   sudo apt update
+   sudo apt install regolith-system-raspios regolith-session-flashback regolith-look-lascaille
+   ```
+
+   `regolith-system-raspios` adds a login manager (LightDM) and `gldriver-test`, Raspberry Pi's display setup for X11. Raspberry Pi OS Lite has neither. Without `gldriver-test`, Xorg on a Raspberry Pi 4 or 5 finds two display devices (`v3d` and `vc4`), exits with `Cannot run in framebuffer mode`, and the screen stays black.
+
+1. Raspberry Pi OS with desktop only: select the Regolith session
+
+   ```bash
+   sudo regolith-raspios-session x11
+   ```
+
+   The image with desktop sets LightDM to start the Raspberry Pi desktop, and its login screen has no session menu. `regolith-raspios-session` changes the same settings `raspi-config` changes when switching between its own desktops. To go back to the Raspberry Pi desktop, run `sudo regolith-raspios-session rpd-labwc`. Raspberry Pi OS Lite doesn't need this step.
+
+1. System Restart
+
+   Reboot. LightDM starts the Regolith session; log in (the image with desktop may log you in automatically).
+
 ## Packages Specified at Install Time
 
 Starting with Regolith 3.0 it is now possible to select from multiple sessions (X11: `regolith-session-flashback`, Wayland: `regolith-session-sway`). Due to this, when installing Regolith 3.2 also specify one or both sessions that you wish to use. Additionally, it's now possible to specify the Regolith Look at install time, which saves a setup of having to configure it later.  Here is the recommended base install for X11 on Debian-based systems:
