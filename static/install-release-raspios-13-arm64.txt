@@ -7,4 +7,5 @@ sudo tee /etc/apt/sources.list.d/regolith.list
 
 # Update apt
 sudo apt update
-echo "Regolith Desktop can be installed on Raspberry Pi OS Lite by executing: sudo apt install regolith-system-raspios regolith-session-flashback regolith-look-lascaille"
+echo "Regolith Desktop can be installed on Raspberry Pi OS by executing: sudo apt install regolith-system-raspios regolith-session-flashback regolith-look-lascaille"
+echo "On Raspberry Pi OS with desktop, then select the Regolith session: sudo regolith-raspios-session x11"

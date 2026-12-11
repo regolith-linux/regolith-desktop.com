@@ -322,9 +322,9 @@ The `regolith-compositor-picom-glx` compositor should work on most computers. If
 {{< /tab >}}
 {{< /tabs >}}
 
-## Raspberry Pi OS Lite
+## Raspberry Pi OS
 
-Raspberry Pi OS Lite (64-bit, based on Debian 13 "trixie") uses Regolith's Debian trixie `arm64` packages. The following steps (also available as a [downloadable script](/install-release-raspios-13-arm64.txt)) were tested on a Raspberry Pi 5.
+Raspberry Pi OS (64-bit, based on Debian 13 "trixie"), Lite or with desktop, uses Regolith's Debian trixie `arm64` packages. The following steps (also available as a [downloadable script](/install-release-raspios-13-arm64.txt)) were tested on a Raspberry Pi 5 with both images.
 
 1. Register the Regolith public key to your local `apt`:
 
@@ -350,9 +350,17 @@ Raspberry Pi OS Lite (64-bit, based on Debian 13 "trixie") uses Regolith's Debia
 
    `regolith-system-raspios` adds a login manager (LightDM) and `gldriver-test`, Raspberry Pi's display setup for X11. Raspberry Pi OS Lite has neither. Without `gldriver-test`, Xorg on a Raspberry Pi 4 or 5 finds two display devices (`v3d` and `vc4`), exits with `Cannot run in framebuffer mode`, and the screen stays black.
 
+1. Raspberry Pi OS with desktop only: select the Regolith session
+
+   ```bash
+   sudo regolith-raspios-session x11
+   ```
+
+   The image with desktop sets LightDM to start the Raspberry Pi desktop, and its login screen has no session menu. `regolith-raspios-session` changes the same settings `raspi-config` changes when switching between its own desktops. To go back to the Raspberry Pi desktop, run `sudo regolith-raspios-session rpd-labwc`. Raspberry Pi OS Lite doesn't need this step.
+
 1. System Restart
 
-   Reboot. LightDM starts with the Regolith session selected; log in.
+   Reboot. LightDM starts the Regolith session; log in (the image with desktop may log you in automatically).
 
 ## Packages Specified at Install Time
 
