@@ -15,7 +15,8 @@ set -eu
 OFFICIAL_ARCHIVE=https://archive.regolith-desktop.com
 KEYRING=/usr/share/keyrings/regolith-archive-keyring.gpg
 SOURCE_LIST=/etc/apt/sources.list.d/regolith.list
-DEFAULT_RELEASE=3.5
+# The latest Regolith release: what --release defaults to.
+LATEST_RELEASE=3.5
 
 # One row per distro release:
 #
@@ -32,7 +33,7 @@ DEFAULT_RELEASE=3.5
 #                  support, "apt-key".
 #
 # At release time: add the new release to the rows that get it, move
-# DEFAULT_RELEASE and the helper releases, then run
+# LATEST_RELEASE and the helper releases, then run
 # "sh static/install.sh --generate-txt static".
 release_table() {
 	cat <<'EOF'
@@ -58,7 +59,8 @@ Usage: install.sh [OPTION]...
 Add the Regolith archive for this Ubuntu or Debian release and install
 Regolith Desktop.
 
-  --release X.Y          Regolith release, stable stage only (default $DEFAULT_RELEASE)
+  --release X.Y          Regolith release, stable stage only (default: the
+                         latest release, $LATEST_RELEASE)
   --stage STAGE          stable, testing or unstable (default stable)
   --session SESSION      x11, wayland or both (default wayland when run
                          from a Wayland desktop, else x11)
@@ -239,12 +241,15 @@ EOF
 
 	sway=1
 	if [ "$STAGE" = stable ]; then
-		RELEASE=${RELEASE:-$DEFAULT_RELEASE}
+		chosen=${RELEASE:+1}
+		RELEASE=${RELEASE:-$LATEST_RELEASE}
 		case ",$releases," in
 		*",$RELEASE,"*) ;;
 		*",$RELEASE/x11,"*) sway= ;;
 		*)
 			available=$(printf '%s' "$releases" | sed -e 's,/x11,,g' -e 's/,/, /g')
+			[ -n "$chosen" ] ||
+				die "the latest release, Regolith $RELEASE, is not available for $DISTRO $VERSION ($CODENAME); choose an older one with --release: $available"
 			die "Regolith $RELEASE is not available for $DISTRO $VERSION ($CODENAME); choose --release from: $available"
 			;;
 		esac
@@ -290,7 +295,13 @@ describe() {
 	wayland) sessions="the Wayland session" ;;
 	both) sessions="the X11 and Wayland sessions" ;;
 	esac
-	if [ "$STAGE" = stable ]; then what="Regolith $RELEASE"; else what="Regolith ($STAGE stage)"; fi
+	if [ "$STAGE" != stable ]; then
+		what="Regolith ($STAGE stage)"
+	elif [ "$RELEASE" = "$LATEST_RELEASE" ]; then
+		what="Regolith $RELEASE (the latest release)"
+	else
+		what="Regolith $RELEASE (the latest release is $LATEST_RELEASE)"
+	fi
 	echo "$what with $sessions for $DISTRO $VERSION ($CODENAME, $ARCH)"
 }
 
@@ -420,7 +431,8 @@ install_regolith() {
 		as_root apt-get update </dev/null
 		as_root apt-get install -y $PACKAGES </dev/tty
 	fi
-	echo "Regolith is installed. Restart the login manager (or reboot) and pick a Regolith session."
+	echo "Installed $(describe)."
+	echo "Restart the login manager (or reboot) and pick a Regolith session."
 }
 
 # --- Helper files -----------------------------------------------------------
