@@ -8,7 +8,8 @@
 #
 # Run "sh install.sh --help" for the options. The release table below also
 # generates the static/install-release-*.txt helper files of the website
-# (--generate-txt, --check-txt), so the script and the helpers cannot drift.
+# (--generate-txt, --check-txt; see --help-all), so the script and the
+# helpers cannot drift.
 
 set -eu
 
@@ -68,9 +69,20 @@ Regolith Desktop.
   -y, --yes              do not ask; run apt unattended
   --dry-run              print the commands and exit without changing anything
   --archive-url URL      archive base (default $OFFICIAL_ARCHIVE)
-  --generate-txt DIR     write the install-release-*.txt helper files to DIR
-  --check-txt DIR        check that DIR's helper files match the table
   -h, --help             show this help
+  --help-all             also show the options for website maintainers
+EOF
+}
+
+usage_all() {
+	usage
+	cat <<EOF
+
+Website maintenance (keeps the site's install-release-*.txt helper files
+in step with the release table; installs nothing):
+
+  --generate-txt DIR     write the helper files to DIR
+  --check-txt DIR        check that DIR's helper files match the table
 EOF
 }
 
@@ -112,7 +124,7 @@ parse_options() {
 				shift
 			fi
 			;;
-		-h | --help | -y | --yes | --dry-run)
+		-h | --help | --help-all | -y | --yes | --dry-run)
 			[ -z "$has_value" ] || die "$opt takes no value"
 			;;
 		*)
@@ -122,6 +134,10 @@ parse_options() {
 		case $opt in
 		-h | --help)
 			usage
+			exit 0
+			;;
+		--help-all)
+			usage_all
 			exit 0
 			;;
 		-y | --yes) YES=1 ;;
