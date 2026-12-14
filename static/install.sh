@@ -60,8 +60,8 @@ Regolith Desktop.
 
   --release X.Y          Regolith release, stable stage only (default $DEFAULT_RELEASE)
   --stage STAGE          stable, testing or unstable (default stable)
-  --session SESSION      x11, wayland or both (default both where the
-                         Wayland session is published, else x11)
+  --session SESSION      x11, wayland or both (default wayland when run
+                         from a Wayland desktop, else x11)
   --look NAME            install regolith-look-NAME (default lascaille)
   -y, --yes              do not ask; run apt unattended
   --dry-run              print the commands and exit without changing anything
@@ -178,6 +178,23 @@ os_field() {
 	sed -n "s/^$1=//p" "$2" | sed -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'\$/\1/" | tail -n 1
 }
 
+# Print x11 or wayland for the graphical session this script runs in, or
+# nothing when it cannot tell (a text console, ssh, a container).
+current_session_type() {
+	case ${XDG_SESSION_TYPE:-} in
+	x11 | wayland)
+		echo "$XDG_SESSION_TYPE"
+		return
+		;;
+	esac
+	# Xwayland sets DISPLAY in Wayland sessions too, so check Wayland first.
+	if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+		echo wayland
+	elif [ -n "${DISPLAY:-}" ]; then
+		echo x11
+	fi
+}
+
 # Print "codename releases" for distro $1 version $2, or nothing.
 find_row() {
 	release_table | while read -r distro version codename releases _; do
@@ -238,8 +255,23 @@ EOF
 		suite=$STAGE
 		component=main
 	fi
+	# One session by default: the one matching the desktop this runs in,
+	# else X11, which also works with the proprietary NVIDIA driver.
+	SESSION_REASON=
 	if [ -z "$SESSION" ]; then
-		if [ -n "$sway" ]; then SESSION=both; else SESSION=x11; fi
+		SESSION=x11
+		case $(current_session_type) in
+		wayland)
+			if [ -n "$sway" ]; then
+				SESSION=wayland
+				SESSION_REASON="this desktop runs Wayland"
+			else
+				SESSION_REASON="this desktop runs Wayland, but the Wayland session is not published for Regolith $RELEASE on $CODENAME"
+			fi
+			;;
+		x11) SESSION_REASON="this desktop runs X11" ;;
+		*) SESSION_REASON="no graphical session was detected" ;;
+		esac
 	elif [ -z "$sway" ] && [ "$SESSION" != x11 ]; then
 		die "the Wayland session is not published for Regolith $RELEASE on $CODENAME; use --session x11"
 	fi
@@ -260,6 +292,18 @@ describe() {
 	esac
 	if [ "$STAGE" = stable ]; then what="Regolith $RELEASE"; else what="Regolith ($STAGE stage)"; fi
 	echo "$what with $sessions for $DISTRO $VERSION ($CODENAME, $ARCH)"
+}
+
+# Explain a session chosen by default, and how to choose another.
+describe_session_choice() {
+	[ -n "$SESSION_REASON" ] || return 0
+	case $SESSION in
+	x11) other=wayland ;;
+	*) other=x11 ;;
+	esac
+	echo "Session: $SESSION, because $SESSION_REASON."
+	[ -n "$sway" ] || return 0
+	echo "Use --session $other for the other session, or --session both for both."
 }
 
 # Print shell commands equivalent to what install_regolith does. They are
@@ -299,6 +343,7 @@ confirm() {
 		die "no terminal to ask for confirmation; re-run with --yes to install unattended"
 	{
 		echo "About to install $(describe):"
+		describe_session_choice
 		print_plan | sed 's/^/  /'
 		printf 'Continue? [y/N] '
 	} >/dev/tty
@@ -470,11 +515,17 @@ main() {
 	plan_install
 	if [ -n "$DRY_RUN" ]; then
 		echo "# Dry run, nothing is changed. $(describe):"
+		describe_session_choice | sed 's/^/# /'
 		print_plan
 		return
 	fi
 	check_privileges
-	[ -n "$YES" ] || confirm
+	if [ -n "$YES" ]; then
+		echo "Installing $(describe)."
+		describe_session_choice
+	else
+		confirm
+	fi
 	install_regolith
 }
 
