@@ -7,8 +7,24 @@ description: >
 prev: /docs/using-regolith
 ---
 
+## インストールスクリプト
+
+[`install.sh`](/install.sh)は、お使いのUbuntuまたはDebianのリリースとアーキテクチャを検出し、Regolithの公開鍵とパッケージリポジトリを追加して、Regolithの最新リリースをインストールします。ダウンロードして内容を確認してから実行してください。
+
+```bash
+wget https://regolith-desktop.com/install.sh
+less install.sh
+sh install.sh --dry-run   # 何も変更せずにコマンドを表示する
+sh install.sh             # インストール前に確認する。オプションは --help で表示
+```
+
+スクリプトがインストールするセッションは1つです。Waylandセッションから実行した場合はWayland(sway)、それ以外の場合はX11(i3)をインストールします。`--session wayland`、`--session x11`、`--session both`で選択できます。
+
+手動でインストールする場合は、以下のディストリビューションごとの手順を展開してください。
+
 ## Ubuntu
 
+{{< details title="Ubuntuの手動インストール手順" closed="true" >}}
 {{< tabs items="26.04 / Resolute,25.10 / Questing,24.04 / Noble,22.04 / Jammy" >}}
 {{< tab >}}
 Regolithはシステムパッケージとしてインストールすることができます。これは簡単に更新や削除ができ、一貫することができます。
@@ -202,9 +218,11 @@ ARMベースのシステムにインストールするときは、上記の内�
 {{< /callout >}}
 {{< /tab >}}
 {{< /tabs >}}
+{{< /details >}}
 
 ## Debian
 
+{{< details title="Debianの手動インストール手順" closed="true" >}}
 {{< tabs items="Testing,13 / Trixie,12 / Bookworm" >}}
 {{< tab >}}
 "Testing"リリースのDebianユーザーであれば、Regolithをインストールすることができますが、Debian Testingの性質上"release"バージョンは存在しません。Debian TestingインスタンスにRegolithをインストールするには、`apt`コマンドのワンライナーの`release`の代わりに`testing`を含める必要があります。例：
@@ -321,6 +339,7 @@ ARMベースのシステムにインストールするときは、上記の内�
 {{< /callout >}}
 {{< /tab >}}
 {{< /tabs >}}
+{{< /details >}}
 
 ## インストール時に選択するパッケージ
 
