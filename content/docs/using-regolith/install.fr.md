@@ -7,12 +7,28 @@ description: >
 prev: /docs/using-regolith
 ---
 
+## Script d'installation
+
+[`install.sh`](/install.sh) détecte votre version d'Ubuntu ou de Debian et votre architecture, ajoute la clé et le dépôt de paquets Regolith, puis installe la dernière version de Regolith. Téléchargez-le, lisez-le, puis exécutez-le :
+
+```bash
+wget https://regolith-desktop.com/install.sh
+less install.sh
+sh install.sh --dry-run   # affiche les commandes sans rien modifier
+sh install.sh             # demande avant d'installer ; --help liste les options
+```
+
+Le script installe une seule session : Wayland (sway) si vous le lancez depuis une session Wayland, X11 (i3) sinon. Choisissez avec `--session wayland`, `--session x11` ou `--session both`.
+
+Pour installer à la main, dépliez ci-dessous les étapes de votre distribution.
+
 ## Upgrading to 3.x
 
 If you're upgrading from an earlier version of Regolith, you may be interested in reading [the release notes](/docs/reference/releases/regolith-3.4-release-notes/) and if coming from 2.x, the [migration guide](/docs/reference/releases/regolith-3.0-release-notes/#migration-guide).
 
 ## Ubuntu
 
+{{< details title="Étapes d'installation manuelle pour Ubuntu" closed="true" >}}
 {{< tabs items="26.04 / Resolute,25.10 / Questing,24.04 / Noble,22.04 / Jammy" >}}
 {{< tab >}}
 Regolith can be installed as system packages.  This makes updating and removing easier and more consistent.  The following steps describe how
@@ -206,9 +222,11 @@ Replace `amd64` with `arm64` in the two places in the above line to install on A
 {{< /callout >}}
 {{< /tab >}}
 {{< /tabs >}}
+{{< /details >}}
 
 ## Debian
 
+{{< details title="Étapes d'installation manuelle pour Debian" closed="true" >}}
 {{< tabs items="Testing,13 / Trixie,12 / Bookworm" >}}
 {{< tab >}}
 For Debian users that use the "Testing" release, Regolith can be installed, however there is no "release" version due to the nature of Debian Testing.  In order to install Regolith into a Debian Testing instance, the `apt` line contains `testing` instead of a `release` string.  For example:
@@ -325,6 +343,7 @@ The `regolith-compositor-picom-glx` compositor should work on most computers. If
 {{< /callout >}}
 {{< /tab >}}
 {{< /tabs >}}
+{{< /details >}}
 
 ## Packages Specified at Install Time
 

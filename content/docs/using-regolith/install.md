@@ -7,8 +7,24 @@ description: >
 prev: /docs/using-regolith
 ---
 
+## Install Script
+
+[`install.sh`](/install.sh) detects your Ubuntu or Debian release and architecture, adds the Regolith key and package repository, and installs the latest Regolith release. Download it, read it, then run it:
+
+```bash
+wget https://regolith-desktop.com/install.sh
+less install.sh
+sh install.sh --dry-run   # print the commands without changing anything
+sh install.sh             # asks before installing; --help lists the options
+```
+
+The script installs one session: Wayland (sway) when you run it from a Wayland desktop, X11 (i3) otherwise. Choose with `--session wayland`, `--session x11` or `--session both`.
+
+To install by hand instead, expand the steps for your distribution below.
+
 ## Ubuntu
 
+{{< details title="Manual install steps for Ubuntu" closed="true" >}}
 {{< tabs items="26.04 / Resolute,25.10 / Questing,24.04 / Noble,22.04 / Jammy" >}}
 {{< tab >}}
 Regolith can be installed as system packages.  This makes updating and removing easier and more consistent.  The following steps describe how
@@ -202,9 +218,11 @@ Replace `amd64` with `arm64` in the two places in the above line to install on A
 {{< /callout >}}
 {{< /tab >}}
 {{< /tabs >}}
+{{< /details >}}
 
 ## Debian
 
+{{< details title="Manual install steps for Debian" closed="true" >}}
 {{< tabs items="Testing,13 / Trixie,12 / Bookworm" >}}
 {{< tab >}}
 For Debian users that use the "Testing" release, Regolith can be installed, however there is no "release" version due to the nature of Debian Testing.  In order to install Regolith into a Debian Testing instance, the `apt` line contains `testing` instead of a `release` string.  For example:
@@ -321,6 +339,7 @@ The `regolith-compositor-picom-glx` compositor should work on most computers. If
 {{< /callout >}}
 {{< /tab >}}
 {{< /tabs >}}
+{{< /details >}}
 
 ## Packages Specified at Install Time
 

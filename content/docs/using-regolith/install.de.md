@@ -7,8 +7,24 @@ description: >
 prev: /docs/using-regolith
 ---
 
+## Installationsskript
+
+[`install.sh`](/install.sh) erkennt Ihre Ubuntu- oder Debian-Version und die Architektur, richtet den Regolith-Schlüssel und das Paketrepository ein und installiert die neueste Regolith-Version. Laden Sie es herunter, lesen Sie es und führen Sie es dann aus:
+
+```bash
+wget https://regolith-desktop.com/install.sh
+less install.sh
+sh install.sh --dry-run   # zeigt die Befehle, ohne etwas zu ändern
+sh install.sh             # fragt vor der Installation; --help listet die Optionen
+```
+
+Das Skript installiert eine Sitzung: Wayland (sway), wenn Sie es aus einer Wayland-Sitzung starten, sonst X11 (i3). Mit `--session wayland`, `--session x11` oder `--session both` wählen Sie selbst.
+
+Um von Hand zu installieren, klappen Sie unten die Schritte für Ihre Distribution auf.
+
 ## Ubuntu
 
+{{< details title="Manuelle Installationsschritte für Ubuntu" closed="true" >}}
 {{< tabs items="26.04 / Resolute,25.10 / Questing,24.04 / Noble,22.04 / Jammy" >}}
 {{< tab >}}
 Regolith can be installed as system packages.  This makes updating and removing easier and more consistent.  The following steps describe how
@@ -202,9 +218,11 @@ Replace `amd64` with `arm64` in the two places in the above line to install on A
 {{< /callout >}}
 {{< /tab >}}
 {{< /tabs >}}
+{{< /details >}}
 
 ## Debian
 
+{{< details title="Manuelle Installationsschritte für Debian" closed="true" >}}
 {{< tabs items="Testing,13 / Trixie,12 / Bookworm" >}}
 {{< tab >}}
 For Debian users that use the "Testing" release, Regolith can be installed, however there is no "release" version due to the nature of Debian Testing.  In order to install Regolith into a Debian Testing instance, the `apt` line contains `testing` instead of a `release` string.  For example:
@@ -321,6 +339,7 @@ The `regolith-compositor-picom-glx` compositor should work on most computers. If
 {{< /callout >}}
 {{< /tab >}}
 {{< /tabs >}}
+{{< /details >}}
 
 ## Packages Specified at Install Time
 
