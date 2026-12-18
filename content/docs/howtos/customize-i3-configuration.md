@@ -82,6 +82,8 @@ sudo apt remove regolith-wm-workspace-config
 To customize only one of Regolith's default partials, you must first
 ensure that the file `~/.config/regolith3/i3/config` does **not** exist. This
 overrides Regolith's defaults entirely, which is incompatible with this how-to.
+If an administrator provides `/etc/xdg/regolith3/i3/config`, your partials load
+only if that file includes `/etc/regolith/i3/config`.
 {{< /callout >}}
 
 First, ensure that a directory exists for user config partials.
@@ -129,11 +131,17 @@ experienced `i3` user with a complete personal config you want to use), you can
 either uninstall all of Regolith's config partials, and/or create your own root
 config at `~/.config/regolith3/i3/config`.
 
+Your root config replaces the default one, and also a root config that an
+administrator provides for all users in `/etc/xdg/regolith3/i3/config`. The
+session picks the root config at login, so log out and back in after creating
+or removing it. See [Stage Config Files]({{< ref "stage-configs" >}}) and
+[Set Defaults for All Users]({{< ref "defaults-for-all-users" >}}).
+
 ## Wayland (sway) session
 
 The Wayland session works the same way, with these paths:
 
-- Root configuration: `/etc/regolith/sway/config`, replaced by `~/.config/regolith3/sway/config` if that file exists.
+- Root configuration: `/etc/regolith/sway/config`, replaced by `/etc/xdg/regolith3/sway/config` if an administrator provides it, and by `~/.config/regolith3/sway/config` if that file exists.
 - Default partials: `/usr/share/regolith/common/config.d` (shared with i3) and `/usr/share/regolith/sway/config.d`.
 - User partials: `~/.config/regolith3/common-wm/config.d` (shared with i3) and `~/.config/regolith3/sway/config.d`.
 
