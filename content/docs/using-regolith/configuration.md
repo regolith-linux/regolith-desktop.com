@@ -175,6 +175,8 @@ To simply install all available looks:
 sudo apt install regolith-look-*
 ```
 
+`regolith-look list` shows the installed looks in `/usr/share/regolith-look`, your own looks in `~/.config/regolith3/looks`, and looks an administrator provides, usually in `/etc/xdg/regolith3/looks`. `regolith-look set` records your choice in `~/.config/regolith3/Xresources`. An administrator can choose the look for all users; your choice wins over it. See [Set Defaults for All Users]({{< ref "docs/howtos/defaults-for-all-users.md" >}}).
+
 ## i3 Features
 
 [Starting with Regolith 2.0]({{< ref "docs/reference/configurations.md#history" >}}), many aspects of i3 configuration are managed via the package manager. Regolith provides all of its i3 configuration via "config partials". These packages install their i3 config partials into `/usr/share/regolith/i3/config.d`. By installing and removing packages, i3 configuration can be customized for specific preferences. By default, when the `regolith-desktop` package is installed, these configuration elements are also installed as soft dependencies:
@@ -250,6 +252,6 @@ The `regolith-control-center` app is the tool to configure locale, date, display
 
 ## Further Reading
 
-To dig deeper, find which [Howtos]({{< ref "howtos" >}}) are available, or read the [Xresources reference]({{< ref "docs/Reference/xresources.md" >}}). Become an i3 power user by reading their [user guide](https://i3wm.org/docs/userguide.html).
+To dig deeper, find which [Howtos]({{< ref "howtos" >}}) are available, or read the [Xresources reference]({{< ref "docs/Reference/xresources.md" >}}). The [Config Files reference]({{< ref "docs/Reference/configurations.md" >}}) lists where Regolith reads its settings, and [Set Defaults for All Users]({{< ref "docs/howtos/defaults-for-all-users.md" >}}) shows how an administrator sets them for everyone on a machine. Become an i3 power user by reading their [user guide](https://i3wm.org/docs/userguide.html).
 
 If you need more advanced configuration than Xresources provides, using i3's configuration find how to here [Staging Config Files]({{< ref "stage-configs" >}})

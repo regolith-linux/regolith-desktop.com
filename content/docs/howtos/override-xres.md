@@ -15,14 +15,23 @@ In Regolith, `Xresources` values can be changed via two methods: supplying your 
 
 When a Regolith session is started, Xresources are loaded in the following order. Later files override values from earlier ones:
 
-| File                             | Optional | Notes                                                                                                   |
-| -------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
-| `~/.Xresources`                  | Y        | Intended for non-Regolith settings                                                                      |
-| `~/.config/regolith3/Xresources` | Y        | Loaded first so that it can select the look with `regolith.look.path`                                   |
-| `/usr/share/regolith-look/<look>/root` | N  | The Regolith `Xresources` associated with the selected look (`regolith-look set`), or with the most recently installed look if none is selected |
-| `~/.config/regolith3/Xresources` | Y        | Loaded again, so that your overrides take precedence over the look                                      |
+| File                                   | Optional | Notes                                                                                                                                                                                                                               |
+| -------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `~/.Xresources`                        | Y        | Intended for non-Regolith settings                                                                                                                                                                                                  |
+| `<dir>/regolith3/Xresources`           | Y        | Set by an administrator for all users, one for each entry of `XDG_CONFIG_DIRS` (usually `/etc/xdg/regolith3/Xresources`), the last entry first                                                                                      |
+| `~/.config/regolith3/Xresources`       | Y        | Loaded before the look so that it can select the look with `regolith.look.path`                                                                                                                                                     |
+| `/usr/share/regolith-look/<look>/root` | N        | The Regolith `Xresources` associated with the selected look (`regolith-look set`), or with the most recently installed look if none is selected. Looks in `~/.config/regolith3/looks` and `<dir>/regolith3/looks` work the same way |
+| `<dir>/regolith3/Xresources`           | Y        | Loaded again, so that the administrator's values take precedence over the look                                                                                                                                                      |
+| `~/.config/regolith3/Xresources`       | Y        | Loaded again, so that your overrides take precedence over the look and over the administrator's values                                                                                                                              |
 
-It is recommended to use `~/.config/regolith3/Xresources` for customization as it doesn't require the specification of redundant settings and is easier to maintain over time. It may `#include` files from `~/.config/regolith3/Xresources.d`.
+If `XDG_CONFIG_HOME` is set to an absolute path, your file is `$XDG_CONFIG_HOME/regolith3/Xresources` instead of `~/.config/regolith3/Xresources`. The look is the one `regolith.look.path` names in these files: an administrator can choose the look for all users, and the look you choose with `regolith-look set` wins over it. See [Set Defaults for All Users]({{< ref "defaults-for-all-users" >}}).
+
+It is recommended to use `~/.config/regolith3/Xresources` for customization as it doesn't require the specification of redundant settings and is easier to maintain over time. It may include other files:
+
+- `#include "file"` looks for `file` next to the including file, then in `~/.config/regolith3/Xresources.d`, then in the administrators' `<dir>/regolith3/Xresources.d`.
+- `#include <file>` looks only in those `Xresources.d` directories.
+
+If a file can't be loaded, for example because an included file is missing, it is left out completely and the other files still load.
 
 In the X11 session the values are loaded into the X server with `xrdb`. In the Wayland (Sway) session the same files are loaded, in the same order, into the `trawl` configuration daemon instead.
 
